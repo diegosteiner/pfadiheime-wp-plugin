@@ -1,0 +1,19 @@
+name: Deploy to WordPress.org
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+      - uses: 10up/action-wordpress-plugin-deploy@stable
+        with:
+          plugin_slug: your-plugin-slug
+          svn_username: ${{ secrets.WP_ORG_USERNAME }}
+          svn_password: ${{ secrets.WP_ORG_PASSWORD }}
