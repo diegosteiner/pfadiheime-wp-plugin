@@ -12,8 +12,9 @@ jobs:
 
     steps:
       - uses: actions/checkout@v7
+
       - uses: 10up/action-wordpress-plugin-deploy@stable
-        with:
-          plugin_slug: your-plugin-slug
-          svn_username: ${{ secrets.WP_ORG_USERNAME }}
-          svn_password: ${{ secrets.WP_ORG_PASSWORD }}
+        env:
+          SLUG: pfadiheime
+          SVN_USERNAME: ${{ secrets.WP_ORG_USERNAME }}
+          SVN_PASSWORD: ${{ secrets.WP_ORG_PASSWORD }}
