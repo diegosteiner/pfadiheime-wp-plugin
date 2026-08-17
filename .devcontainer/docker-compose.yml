@@ -8,6 +8,7 @@ services:
     depends_on:
       - db
     environment:
+      # wp-admin: admin/admin
       WORDPRESS_DB_HOST: db
       WORDPRESS_DB_USER: wp_user
       WORDPRESS_DB_PASSWORD: wp_pass

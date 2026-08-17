@@ -1,0 +1,5 @@
+.wp-block-pfadiheime-calendar {
+	iframe {
+		pointer-events: none;
+	}
+}

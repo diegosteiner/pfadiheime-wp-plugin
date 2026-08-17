@@ -1,4 +1,4 @@
-FROM wordpress:7
+FROM wordpress:beta-7.1
 
 ARG UID=1000
 ARG GID=1000

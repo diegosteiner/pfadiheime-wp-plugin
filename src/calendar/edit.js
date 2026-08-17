@@ -7,7 +7,7 @@ import {
 	Placeholder,
 } from '@wordpress/components';
 import ServerSideRender from '@wordpress/server-side-render';
-import './editor.scss';
+import './editor.css';
 
 export default function Edit( { attributes, setAttributes } ) {
 	const { id, locale, width, height, months } = attributes;
@@ -16,14 +16,13 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Calendar', 'pfadiheime' ) }>
+				<PanelBody title={ __( 'Pfadiheim-Verzeichnis Calendar', 'pfadiheime' ) }>
 					<TextControl
-						label={ __( 'Pfadiheime ID', 'pfadiheime' ) }
+						label={ __( 'Pfadiheim-Verzeichnis ID', 'pfadiheime' ) }
 						value={ id }
 						onChange={ ( value ) => setAttributes( { id: value } ) }
 						help={ __(
-							'Inserted into the URL template configured under Settings → Pfadiheime.',
-							'pfadiheime'
+							'Pfadiheim-Verzeichnis ID; e.g. «123»'
 						) }
 					/>
 					<SelectControl
@@ -76,7 +75,7 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<Placeholder
 						icon="calendar"
-						label={ __( 'Calendar', 'pfadiheime' ) }
+						label={ __( 'Pfadiheim-Verzeichnis Calendar', 'pfadiheime' ) }
 						instructions={ __(
 							'Enter a calendar ID in the block settings to display the calendar.',
 							'pfadiheime'

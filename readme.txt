@@ -2,9 +2,9 @@
 Contributors: pfadiheime
 Tags: calendar, iframe, embed, blocks, pfadiheime
 Requires at least: 6.1
-Tested up to: 7.0
+Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 Source Code Repository: https://github.com/diegosteiner/pfadiheime-wp-plugin/
@@ -86,3 +86,6 @@ run `npm install && npm run build` after checkout.
 
 = 1.0.3 =
 * Add public repo url
+
+= 1.0.4 =
+* Tested with WordPress 7.1
