@@ -2,6 +2,11 @@ name: Deploy to WordPress.org
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to deploy (for example, 1.0.5)"
+        required: true
+        type: string
   push:
     tags:
       - "v*"
@@ -13,8 +18,27 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build blocks
+        run: npm run build
+
+      - name: Package plugin
+        run: |
+          mkdir -p dist/pfadiheime
+          cp -r pfadiheime.php includes build readme.txt dist/pfadiheime/
+          test -f dist/pfadiheime/build/calendar/block.json
+
       - uses: 10up/action-wordpress-plugin-deploy@stable
         env:
           SLUG: pfadiheime
+          VERSION: ${{ inputs.version || github.ref_name }}
+          BUILD_DIR: ./dist/pfadiheime
           SVN_USERNAME: ${{ secrets.WP_ORG_USERNAME }}
           SVN_PASSWORD: ${{ secrets.WP_ORG_PASSWORD }}

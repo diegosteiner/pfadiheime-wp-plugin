@@ -16,14 +16,17 @@ export default function Edit( { attributes, setAttributes } ) {
 	return (
 		<>
 			<InspectorControls>
-				<PanelBody title={ __( 'Pfadiheim-Verzeichnis Calendar', 'pfadiheime' ) }>
+				<PanelBody
+					title={ __(
+						'Pfadiheim-Verzeichnis Calendar',
+						'pfadiheime'
+					) }
+				>
 					<TextControl
 						label={ __( 'Pfadiheim-Verzeichnis ID', 'pfadiheime' ) }
 						value={ id }
 						onChange={ ( value ) => setAttributes( { id: value } ) }
-						help={ __(
-							'Pfadiheim-Verzeichnis ID; e.g. «123»'
-						) }
+						help={ __( 'Pfadiheim-Verzeichnis ID; e.g. «123»' ) }
 					/>
 					<SelectControl
 						label={ __( 'Locale', 'pfadiheime' ) }
@@ -47,12 +50,17 @@ export default function Edit( { attributes, setAttributes } ) {
 								months: parseInt( value, 10 ) || 1,
 							} )
 						}
-						help={ __( 'Number of months to display.', 'pfadiheime' ) }
+						help={ __(
+							'Number of months to display.',
+							'pfadiheime'
+						) }
 					/>
 					<TextControl
 						label={ __( 'Width', 'pfadiheime' ) }
 						value={ width }
-						onChange={ ( value ) => setAttributes( { width: value } ) }
+						onChange={ ( value ) =>
+							setAttributes( { width: value } )
+						}
 						help={ __( 'e.g. 100% or 800', 'pfadiheime' ) }
 					/>
 					<TextControl
@@ -75,7 +83,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				) : (
 					<Placeholder
 						icon="calendar"
-						label={ __( 'Pfadiheim-Verzeichnis Calendar', 'pfadiheime' ) }
+						label={ __(
+							'Pfadiheim-Verzeichnis Calendar',
+							'pfadiheime'
+						) }
 						instructions={ __(
 							'Enter a calendar ID in the block settings to display the calendar.',
 							'pfadiheime'

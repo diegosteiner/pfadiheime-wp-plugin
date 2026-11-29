@@ -4,7 +4,7 @@ import metadata from './block.json';
 import Edit from './edit';
 import './style.css';
 
-registerBlockType( metadata.name, {
+registerBlockType( metadata, {
 	edit: Edit,
 	// Dynamic block: markup is rendered server-side in render.php.
 	save: () => null,

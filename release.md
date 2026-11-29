@@ -15,6 +15,12 @@
        assets/  — icon, banner and screenshots (not shipped to users)
 
 1. Publish a release
+   - Push a `v<version>` tag. The "Deploy to WordPress.org" workflow builds the
+     blocks, packages the plugin, and publishes the generated `build/` assets
+     together with the PHP and readme files.
+   - For a manual deployment, run the same workflow with the version as input.
+
+1. Publish a release manually
    - Check out the repo: `svn co https://plugins.svn.wordpress.org/pfadiheime/`
    - Copy the built plugin (pfadiheime.php, includes/, build/, readme.txt — the
      same files the release zip contains) into `trunk/`.

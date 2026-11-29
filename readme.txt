@@ -2,9 +2,9 @@
 Contributors: pfadiheime
 Tags: calendar, iframe, embed, blocks, pfadiheime
 Requires at least: 6.1
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 Source Code Repository: https://github.com/diegosteiner/pfadiheime-wp-plugin/
@@ -62,8 +62,8 @@ Placeholders replaced when building the iframe URL:
 
 == Build == 
 
-The plugin uses the official WordPress scripts to build the minified javascript. Run `npm build` to 
-build what needs to be built into the _dist/_ folder. 
+The plugin uses the official WordPress scripts to build the minified JavaScript.
+Run `npm run build` to build the block assets into the `build/` folder.
 
 == Adding a new block ==
 
@@ -89,3 +89,7 @@ run `npm install && npm run build` after checkout.
 
 = 1.0.4 =
 * Tested with WordPress 7.1
+
+= 1.0.5 =
+* Update WordPress development dependencies for WordPress 7.2.
+* Tested with WordPress 7.2.
